@@ -23,7 +23,15 @@ beads.left.meta.json
 beads.right.jsonl
 beads.right.meta.json
 
-# Keep JSONL exports and config (source of truth for git)
-!issues.jsonl
+# Keep the config
 !metadata.json
 !config.json
+
+# Bead lists and exports never go into this public repository
+issues.jsonl
+deletions.jsonl
+interactions.jsonl
+backup/
+
+# Settings of one computer, such as a private sync remote
+config.local.yaml

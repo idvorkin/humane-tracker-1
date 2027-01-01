@@ -42,7 +42,7 @@ issue-prefix: "HT"
 # This setting persists across clones (unlike database config which is gitignored).
 # Can also use BEADS_SYNC_BRANCH env var for local override.
 # If not set, bd sync will require you to run 'bd config set sync.branch <branch>'.
-sync-branch: "beads-metadata"
+# No sync branch: this repository is public, so its beads never go to GitHub.
 
 # Multi-repo configuration (experimental - bd-307)
 # Allows hydrating from multiple repositories and routing writes to the correct JSONL
@@ -60,3 +60,9 @@ sync-branch: "beads-metadata"
 # - linear.api-key
 # - github.org
 # - github.repo
+
+# This repository is public, so its beads never go to GitHub. With local-only on, `bd dolt push`, `bd dolt pull` and
+# `bd sync` do nothing. A computer that syncs beads through a private remote turns that on in its own
+# .beads/config.local.yaml, which Git ignores.
+dolt:
+  local-only: true

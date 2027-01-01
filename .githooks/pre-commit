@@ -1,20 +1,14 @@
 #!/bin/bash
 # Pre-commit hook that runs:
-# 1. Beads sync (if beads is configured)
-# 2. Pre-commit framework (lint, format, TypeScript check)
+# 1. Pre-commit framework (lint, format, TypeScript check)
+# 2. TypeScript type check
 # 3. Unit tests (vitest)
 
 set -e
 
 echo "🔍 Running pre-commit checks..."
 
-# 1. Flush pending beads changes before commit
-if command -v bd &> /dev/null && [ -d ".beads" ]; then
-    echo "📦 Syncing beads..."
-    bd sync --quiet 2>/dev/null || true
-fi
-
-# 2. Run pre-commit framework (biome, prettier, typescript)
+# 1. Run pre-commit framework (biome, prettier, typescript)
 if command -v pre-commit &> /dev/null; then
     echo "🧹 Running linters, formatters, and type check..."
     # Use --hook-stage and point to config to bypass core.hooksPath conflict
@@ -24,11 +18,11 @@ else
     echo "   Install with: pip install pre-commit"
 fi
 
-# 3. Run TypeScript type check (catches errors that vitest misses)
+# 2. Run TypeScript type check (catches errors that vitest misses)
 echo "📝 Running TypeScript type check..."
 cd humane-tracker && npx tsc --noEmit || exit 1
 
-# 4. Run unit tests
+# 3. Run unit tests
 echo "🧪 Running unit tests..."
 npm run test-called-from-just -- --run --reporter=dot || exit 1
 cd ..
