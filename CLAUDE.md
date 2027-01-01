@@ -297,7 +297,7 @@ done | sort -r
 
 - Active feature branches with recent work
 - Branches with open PRs
-- `main`, `beads-metadata`
+- `main`
 
 ### Clone Health Check (Weekly)
 
@@ -331,7 +331,7 @@ gh api repos/idvorkin/humane-tracker-1/pulls/PR_NUMBER/comments \
 
 ## Beads Integration
 
-We use **beads** (`bd`) for issue tracking. Issues are synced via git on the `beads-metadata` branch.
+We use **beads** (`bd`) for issue tracking. **Beads never go to GitHub; this repository is public.** Add no GitHub address as a beads remote and commit no bead export. `dolt.local-only` in `.beads/config.yaml` makes `bd dolt push` and `bd dolt pull` do nothing. Before you turn that off on a computer that syncs beads through a private remote, read the note beside it in `.beads/config.yaml`.
 
 ### Quick Reference
 
@@ -342,7 +342,6 @@ bd create "Fix bug"        # Create a new issue
 bd show HT-1               # Show issue details
 bd update HT-1 --status in_progress  # Claim an issue
 bd close HT-1              # Complete an issue
-bd sync                    # Sync issues with git
 ```
 
 ### Workflow
