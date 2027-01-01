@@ -331,7 +331,7 @@ gh api repos/idvorkin/humane-tracker-1/pulls/PR_NUMBER/comments \
 
 ## Beads Integration
 
-We use **beads** (`bd`) for issue tracking. **Beads never go to GitHub; this repository is public.** Add no GitHub address as a beads remote and commit no bead export. `dolt.local-only` in `.beads/config.yaml` makes `bd dolt push` and `bd dolt pull` do nothing. A computer that syncs beads through a private remote turns that on in its own `.beads/config.local.yaml`, which Git ignores.
+We use **beads** (`bd`) for issue tracking. **Beads never go to GitHub; this repository is public.** Add no GitHub address as a beads remote and commit no bead export. `dolt.local-only` in `.beads/config.yaml` makes `bd dolt push` and `bd dolt pull` do nothing. Before you turn that off on a computer that syncs beads through a private remote, read the note beside it in `.beads/config.yaml`.
 
 ### Quick Reference
 
